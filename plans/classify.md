@@ -24,9 +24,10 @@ Assign each incident the highest severity matching its title or description.
 - None.
 
 ## Progress
-- [ ] Step 1
-- [ ] Step 2
+- [x] Step 1
+- [x] Step 2
 - [ ] Step 3
 
 ## Decisions
 - Check tiers in severity order and default to SEV4.
+- Match keywords as case-insensitive substrings across title and description.
