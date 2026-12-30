@@ -1,0 +1,37 @@
+# Plan: Build Store (#16)
+
+## Goal
+Implement the in-memory incident Store pipeline, lookup, filtering, and pagination.
+
+## Inputs
+- `AGENTS.md`
+- `specs/product/api.spec.md`
+- `specs/product/incident-service.spec.md`
+- `src/incidentd/api.py` and pipeline modules
+- `tests/test_api.py`
+
+## Steps
+1. Implement incident creation with normalization, idempotency, redaction, classification, routing, and storage.
+2. Implement lookup and severity-filtered listing ordered by ID with offset/limit pagination.
+3. Add the issue outcome under `## Unreleased` in `CHANGELOG.md`.
+4. Run the API tests and scope check.
+
+## Files to change
+- `src/incidentd/api.py`
+- `CHANGELOG.md`
+
+## Success criteria
+- `python -m pytest -q tests/test_api.py`: 3 passed, 0 skipped
+- `python scripts/check_scope.py` prints PASS
+
+## Risks and open questions
+- None.
+
+## Progress
+- [ ] Step 1
+- [ ] Step 2
+- [ ] Step 3
+- [ ] Step 4
+
+## Decisions
+- None yet.
