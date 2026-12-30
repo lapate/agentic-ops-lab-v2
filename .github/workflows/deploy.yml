@@ -1,0 +1,17 @@
+# An irreversible action behind a controlled path: this job waits until a
+# required reviewer of the "production" environment approves it.
+name: deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+      - run: echo "Deploying incidentd (simulated). This step ran only after approval."
