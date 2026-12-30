@@ -19,3 +19,7 @@
 - The test command in the plan's `## Success criteria` passes with 0 failed and 0 skipped for the module.
 - `scripts/check_scope.py` prints PASS.
 - The pull request description links the issue (`Fixes #<number>`) and lists the decisions you made.
+## Errors and escalation
+- If a command fails, read the error, fix the cause and run it again.
+- After two failed attempts at the same step, stop. Add `BLOCKED: <step> - <what you tried> - <what you need>` under `## Progress` in the plan (and in the pull request description) and ask a human. Do not try a third approach on your own.
+- Never make a failing test pass by changing, skipping or deleting the test.

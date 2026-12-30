@@ -188,19 +188,19 @@ WRITE_TOOL = re.compile(r"(^|_)(create|update|delete|merge|push|add|assign|fork|
 
 
 def phase7():
-    raw = read(".mcp.json")
+    raw = read(".vscode/mcp.json")
     try:
         cfg = json.loads(raw) if raw else {}
     except ValueError as exc:
         cfg = {}
         check(False, ".mcp.json is valid JSON", str(exc))
-    gh = cfg.get("mcpServers", {}).get("github", {})
-    if check(bool(gh), ".mcp.json defines mcpServers.github"):
+    gh = cfg.get("servers", {}).get("github-readonly", {})
+    if check(bool(gh), ".vscode/mcp.json defines mcpServers.github-readonly"):
         check(gh.get("url", "").rstrip("/") == "https://api.githubcopilot.com/mcp/readonly", "server URL is the read-only GitHub endpoint .../mcp/readonly")
-        tools = gh.get("tools") or []
+        tools = gh.get("headers") or []
         check(bool(tools) and "*" not in tools, f"tools allow-list is explicit ({len(tools)} tools)")
         check(not [t for t in tools if WRITE_TOOL.search(t)], "allow-list has no write tools", f"remove: {[t for t in tools if WRITE_TOOL.search(t)]}")
-    agent(".github/agents/planner.agent.md", {"read", "search", "github/*"}, {"edit", "execute"})
+    agent(".github/agents/planner.agent.md", {"read", "search", "github-readonly/*"}, {"edit", "execute"})
 
 
 def phase8():
