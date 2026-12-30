@@ -28,10 +28,10 @@ Implement the in-memory incident Store pipeline, lookup, filtering, and paginati
 - None.
 
 ## Progress
-- [ ] Step 1
+- [x] Step 1
 - [ ] Step 2
 - [ ] Step 3
 - [ ] Step 4
 
 ## Decisions
-- None yet.
+- Return the stored object before processing duplicates to preserve idempotency.
