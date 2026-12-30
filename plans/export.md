@@ -29,11 +29,11 @@ Export incidents as CSV according to the export specification.
 - Human approval is required before implementation.
 
 ## Progress
-- [ ] Step 1
+- [x] Step 1
 - [ ] Step 2
 - [ ] Step 3
 - [ ] Step 4
 - [ ] Step 5
 
 ## Decisions
-- None yet.
+- The user approved implementation of this plan.
