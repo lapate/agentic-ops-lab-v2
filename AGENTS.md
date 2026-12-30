@@ -30,3 +30,6 @@
 - Keep the plan short: one line per step or decision.
 - Never write secrets, tokens or personal data into plans, comments or memory.
 - When the pull request merges, the plan is final. Start a new chat for the next task.
+## Multi-agent work
+- One task = one branch = one plan file. Do not edit another task's plan or files.
+- Add one line to `CHANGELOG.md` under `## Unreleased`: `- <task>: <one-line outcome> (#<issue>)`.
