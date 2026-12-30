@@ -29,9 +29,10 @@ Implement the in-memory incident Store pipeline, lookup, filtering, and paginati
 
 ## Progress
 - [x] Step 1
-- [ ] Step 2
+- [x] Step 2
 - [ ] Step 3
 - [ ] Step 4
 
 ## Decisions
 - Return the stored object before processing duplicates to preserve idempotency.
+- Filter and order incidents before slicing to make pagination deterministic.

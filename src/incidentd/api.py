@@ -29,7 +29,13 @@ class Store:
         return incident
 
     def get_incident(self, incident_id: str) -> Optional[Incident]:
-        raise NotImplementedError
+        """Return the incident with this ID, or None if it is absent."""
+        return self._by_id.get(incident_id)
 
     def list_incidents(self, *, severity: Optional[Severity] = None, limit: int = 50, offset: int = 0) -> List[Incident]:
-        raise NotImplementedError
+        """Return a page of incidents ordered by ID, optionally filtered by severity."""
+        incidents = (
+            incident for incident in sorted(self._by_id.values(), key=lambda item: item.id)
+            if severity is None or incident.severity == severity
+        )
+        return list(incidents)[offset:offset + limit]
