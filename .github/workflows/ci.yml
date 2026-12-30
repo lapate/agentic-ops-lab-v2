@@ -1,0 +1,43 @@
+# Runs on every pull request and on main. Produces two evaluation signals:
+#   test  - the product tests, plus a test report you can download (inspectable artifact)
+#   scope - drift check: every changed file must be listed in the plan in plans/
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q -rs --junitxml=test-report.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-report.xml
+
+  scope:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Drift check (changed files must be listed in the plan)
+        run: python scripts/check_scope.py --base origin/${{ github.base_ref }}
