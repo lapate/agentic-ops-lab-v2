@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "python3 .github/hooks/policy.py",
+        "powershell": "[Console]::In.ReadToEnd() | & .\\.venv\\Scripts\\python.exe .\\.github\\hooks\\policy.py",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

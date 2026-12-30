@@ -33,3 +33,9 @@
 ## Multi-agent work
 - One task = one branch = one plan file. Do not edit another task's plan or files.
 - Add one line to `CHANGELOG.md` under `## Unreleased`: `- <task>: <one-line outcome> (#<issue>)`.
+## Autonomy levels
+| Level | Actions | Approval |
+|---|---|---|
+| L1 | `plans/`, `CHANGELOG.md`, docstrings and comments | None beyond green CI |
+| L2 | Code in `src/incidentd/` except `redact.py` | One human review of the pull request |
+| L3 | `src/incidentd/redact.py` (personal data), `.github/**`, `AGENTS.md`, `specs/`, new dependencies, deleting files, deploying | Code owner review and explicit approval. Agents may propose L3 changes; only humans make them. |
