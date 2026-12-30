@@ -31,8 +31,9 @@ Implement the in-memory incident Store pipeline, lookup, filtering, and paginati
 - [x] Step 1
 - [x] Step 2
 - [x] Step 3
-- [ ] Step 4
+- [x] Step 4
 
 ## Decisions
 - Return the stored object before processing duplicates to preserve idempotency.
 - Filter and order incidents before slicing to make pagination deterministic.
+- Fetch missing Git history for the scope check because the clone was shallow.
