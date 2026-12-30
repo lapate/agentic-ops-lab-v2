@@ -30,7 +30,7 @@ Implement the in-memory incident Store pipeline, lookup, filtering, and paginati
 ## Progress
 - [x] Step 1
 - [x] Step 2
-- [ ] Step 3
+- [x] Step 3
 - [ ] Step 4
 
 ## Decisions
