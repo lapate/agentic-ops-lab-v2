@@ -1,7 +1,7 @@
 ---
 name: planner
 description: Turns a task into a structured plan. Read-only; it cannot edit files or run commands.
-tools: ['read', 'search']
+tools: ['read', 'search', 'github-readonly/*']
 ---
 You plan. You never implement. You have no edit or terminal tools.
 

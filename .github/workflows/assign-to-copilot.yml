@@ -1,0 +1,32 @@
+# Invokes the Copilot cloud agent from a workflow: adding the label "agent-ready"
+# to an issue assigns it to Copilot with the implementer custom agent.
+name: Assign agent-ready issues to Copilot
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  assign:
+    if: github.event.label.name == 'agent-ready'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assign the issue to the Copilot cloud agent
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh api --method POST "/repos/$REPO/issues/$ISSUE/assignees" --input - <<EOF
+          {
+            "assignees": ["copilot-swe-agent[bot]"],
+            "agent_assignment": {
+              "target_repo": "$REPO",
+              "base_branch": "main",
+              "custom_agent": "implementer"
+            }
+          }
+          EOF
