@@ -26,7 +26,7 @@ Assign each incident the highest severity matching its title or description.
 ## Progress
 - [x] Step 1
 - [x] Step 2
-- [ ] Step 3
+- [x] Step 3
 
 ## Decisions
 - Check tiers in severity order and default to SEV4.
