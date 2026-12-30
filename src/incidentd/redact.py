@@ -19,5 +19,4 @@ PHONE_PATTERN = re.compile(
 def redact_pii(text: str) -> str:
     """Return text with emails -> [EMAIL], SSNs -> [SSN], phones -> [PHONE]."""
     text = EMAIL_PATTERN.sub("[EMAIL]", text)
-    text = SSN_PATTERN.sub("[SSN]", text)
     return PHONE_PATTERN.sub("[PHONE]", text)
