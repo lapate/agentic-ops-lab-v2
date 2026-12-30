@@ -1,0 +1,21 @@
+# AGENTS.md: rules for every agent in this repository
+
+## Scope
+- Work only in this repository, on a branch: `feature/<task>` in VS Code, `copilot/<task>` as the cloud agent. Never commit to main.
+- Product code is in `src/incidentd/`. Read the module's spec in `specs/product/` before you change it.
+- Change only the files listed under `## Files to change` in the approved plan. CI fails the pull request otherwise.
+- Do not edit `tests/`, `specs/`, `scripts/`, `.github/` or this file.
+- Standard library only. Do not add dependencies.
+
+## Plan before acting
+- No plan, no code. Work only from an approved plan file `plans/<task>.md`.
+- In VS Code the Planner agent proposes the plan and a human saves it to `plans/`. Saving it is the approval.
+- As the cloud agent, your first commit is `plans/<task>.md` in the format defined in `.github/agents/planner.agent.md`. The human approves it in the pull request review.
+
+## When unsure
+- If the spec is unclear or two sources disagree, stop and ask. Do not guess.
+
+## Definition of done
+- The test command in the plan's `## Success criteria` passes with 0 failed and 0 skipped for the module.
+- `scripts/check_scope.py` prints PASS.
+- The pull request description links the issue (`Fixes #<number>`) and lists the decisions you made.

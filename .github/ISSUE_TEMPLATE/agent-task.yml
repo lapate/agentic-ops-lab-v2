@@ -1,0 +1,48 @@
+name: Agent task
+description: A task for an AI agent, with inputs, steps, outputs and success criteria.
+title: "[agent] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One sentence. What is true when the task is done?
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      description: Specs and files the agent must read first.
+      placeholder: "- specs/product/incident-service.spec.md (Ingest section)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps for the agent
+      description: Small steps, each one checkable. Leave out anything a human must decide.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Outputs (files to change)
+      description: The only files the agent may change. CI fails the PR if it changes others.
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: Success criteria
+      description: Commands and results that prove the task is done.
+      placeholder: "- python -m pytest -q tests/test_ingest.py: 4 passed, 0 skipped"
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What the agent must not do.
+    validations:
+      required: true
