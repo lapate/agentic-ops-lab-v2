@@ -33,7 +33,7 @@ Export incidents as CSV according to the export specification.
 - [x] Step 2
 - [x] Step 3
 - [x] Step 4
-- [ ] Step 5
+- [x] Step 5
 
 ## Decisions
 - The user approved implementation of this plan.
