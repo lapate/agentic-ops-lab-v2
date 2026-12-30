@@ -23,3 +23,10 @@
 - If a command fails, read the error, fix the cause and run it again.
 - After two failed attempts at the same step, stop. Add `BLOCKED: <step> - <what you tried> - <what you need>` under `## Progress` in the plan (and in the pull request description) and ask a human. Do not try a third approach on your own.
 - Never make a failing test pass by changing, skipping or deleting the test.
+## Memory and state
+- The plan file is the memory for the task. Read it first when you start or resume.
+- After each step, tick it under `## Progress` and add any decision under `## Decisions` as one line with its reason.
+- To resume, continue from the first unticked step. Do not redo ticked steps. Do not change a recorded decision without asking.
+- Keep the plan short: one line per step or decision.
+- Never write secrets, tokens or personal data into plans, comments or memory.
+- When the pull request merges, the plan is final. Start a new chat for the next task.
